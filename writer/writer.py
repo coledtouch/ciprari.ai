@@ -31,7 +31,7 @@ import posts_a, posts_b  # noqa: E402
 
 ET = ZoneInfo("America/New_York")
 API_URL = "https://api.anthropic.com/v1/messages"
-MODEL = os.environ.get("CLAUDE_MODEL", "claude-sonnet-4-5")
+MODEL = os.environ.get("CLAUDE_MODEL") or "claude-sonnet-5-5"
 G, D, A, M = "#33ff66", "#4fae7c", "#ffd75e", "#2d6b4a"
 PALETTE = {G, D, A, M, "#04120a", "#000", "#000000", "none"}  # posts_a._svg(): four inks on #04120a
 
@@ -462,9 +462,9 @@ Research the news first. Then return the single ```json block."""
 
 # ---------------------------------------------------------------- API
 def call_claude(messages, system, search=True):
-    req_body = {"model": MODEL, "max_tokens": 16000, "system": system, "messages": messages}
+    req_body = {"model": MODEL, "max_tokens": 32000, "system": system, "messages": messages}
     if search:
-        req_body["tools"] = [{"type": "web_search_20250305", "name": "web_search", "max_uses": 8}]
+        req_body["tools"] = [{"type": "web_search_20260209", "name": "web_search", "max_uses": 8}]
     body = json.dumps(req_body).encode()
     req = urllib.request.Request(API_URL, data=body, headers={
         "x-api-key": os.environ["ANTHROPIC_API_KEY"],
@@ -476,6 +476,9 @@ def call_claude(messages, system, search=True):
             resp = json.load(r)
     except urllib.error.HTTPError as e:
         raise SystemExit(f"Claude API error {e.code}: {e.read().decode()[:500]}")
+    # a long web-search turn can pause; send the partial turn back so the model carries on
+    if resp.get("stop_reason") == "pause_turn":
+        return call_claude(messages + [{"role": "assistant", "content": resp["content"]}], system, search)
     text = "".join(b.get("text", "") for b in resp.get("content", []) if b.get("type") == "text")
     if not text:
         raise SystemExit(f"Claude returned no text (stop_reason={resp.get('stop_reason')})")
