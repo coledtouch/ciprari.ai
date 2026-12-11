@@ -5289,4 +5289,49 @@ body="""
 <blockquote>Treat the agent like a new hire with root and a very fast keyboard.</blockquote>
 <p>Mandatory insider-threat training for an agent would run about four seconds. Writing the quiz is the hard part.</p>
 """),
+
+dict(
+slug="v1-108-0-one-request-ran-code-on-iis",
+version="v1.108.0", date="2026-12-11", read="3 min",
+title="One crafted request was enough to run code on IIS.",
+desc="Searchlight Cyber found NemesIIS in Microsoft IIS with OpenAI's models. Attackers hit it after the December 8 patch. CISA listed it December 9.",
+keywords="NemesIIS, CVE-2026-142748, Microsoft IIS vulnerability, OpenAI Daybreak, AI-found vulnerability, CISA KEV, Searchlight Cyber",
+related=["v1-94-0-the-agents-found-it-in-eleven-minutes", "v1-93-0-the-test-endpoint-holds-every-upstream-key", "v1-101-0-the-attacker-read-the-config-file"],
+svg_alt="A green CRT timeline with three marks: December 2 reported, December 8 patch in amber, December 9 CISA KEV. Below it an amber whoami prompt in a box.",
+svg_caption="Reported December 2, patched December 8, exploited soon after.",
+svg=_svg('''
+<text x="40" y="42" font-family="monospace" font-size="18" fill="#33ff66">CVE-2026-142748  CVSS 9.8</text>
+<text x="40" y="68" font-family="monospace" font-size="14" fill="#4fae7c">one crafted HTTP request</text>
+<line x1="60" y1="170" x2="580" y2="170" stroke="#33ff66" stroke-width="2"/>
+<line x1="80" y1="160" x2="80" y2="180" stroke="#33ff66" stroke-width="2"/>
+<line x1="440" y1="160" x2="440" y2="180" stroke="#ffd75e" stroke-width="2"/>
+<line x1="500" y1="160" x2="500" y2="180" stroke="#ffd75e" stroke-width="2"/>
+<circle cx="80" cy="170" r="6" fill="none" stroke="#33ff66" stroke-width="2"/>
+<circle cx="440" cy="170" r="6" fill="#ffd75e"/>
+<circle cx="500" cy="170" r="6" fill="none" stroke="#ffd75e" stroke-width="2"/>
+<text x="80" y="148" font-family="monospace" font-size="14" fill="#33ff66" text-anchor="middle">Dec 2 reported</text>
+<text x="440" y="148" font-family="monospace" font-size="14" fill="#ffd75e" text-anchor="middle">Dec 8 patch</text>
+<text x="500" y="204" font-family="monospace" font-size="14" fill="#ffd75e" text-anchor="middle">Dec 9 CISA KEV</text>
+<text x="40" y="250" font-family="monospace" font-size="16" fill="#ffd75e">&gt; whoami_</text>
+<rect x="30" y="228" width="130" height="32" fill="none" stroke="#2d6b4a" stroke-width="1"/>
+<text x="320" y="285" font-family="monospace" font-size="12" fill="#4fae7c" text-anchor="middle">Reported December 2, patched December 8, exploited soon after.</text>
+'''),
+body="""
+<p><a href="https://www.securityweek.com/microsoft-nemesiis-vulnerability-exploited-within-hours-of-disclosure/">SecurityWeek</a> reports that Adam Kues of Searchlight Cyber found a critical flaw in Microsoft IIS. He used Codex and OpenAI's Daybreak models. Kues and OpenAI reported it on December 2. The bug is CVE-2026-142748, nicknamed NemesIIS. It scores 9.8 on the CVSS scale. An attacker needs no login to run code.</p>
+<h3>One request, no memory tricks</h3>
+<p>Kues calls it a logic bug. One HTTP request can exploit it. <a href="https://www.csoonline.com/article/4258791/critical-microsoft-nemesiis-flaw-exploited-broadly-hours-after-patch.html">CSO Online</a> explains why that matters to attackers. There is no memory corruption to fight, so they skip the operating system's memory defenses. It works against default configurations.</p>
+<p><a href="https://www.darkreading.com/vulnerabilities-threats/critical-microsoft-nemesiis-flaw-active-exploitation">Dark Reading</a> lists affected servers from Windows Server 2012 through Windows Server 2025. It also cites VulnCheck. The firm counted at least two million internet-facing hosts running IIS-based Microsoft products.</p>
+<p>OpenAI ran its own tests with Codex against Exchange Server and SharePoint binaries. <a href="https://www.bleepingcomputer.com/news/security/nemesiis-flaw-exposes-microsoft-iis-servers-to-zero-click-attacks/">BleepingComputer</a> says code ran without authentication on Exchange. SharePoint needed an account that can edit site content. The results differed by product.</p>
+<h3>The patch was also the map</h3>
+<p>Microsoft shipped the .NET Framework updates on December 8. BleepingComputer reports a basic proof-of-concept exploit appeared with technical details, drawn from reverse engineering the fix. Searchlight and OpenAI lined up mitigations with Cloudflare and Akamai before disclosure. Microsoft published interim Azure WAF rules for anyone who could not restart servers right away.</p>
+<p>CSO Online says attackers began exploiting the flaw hours after the patches landed. It cites watchTowr seeing probing turn into sprayed exploitation within hours. The counts differ by who is counting. CSO reports command execution on almost 1,600 servers across more than 1,400 organizations. <a href="https://thehackernews.com/2026/12/critical-aspnet-nemesiis-flaw-draws.html">The Hacker News</a> cites Huntress. Its telemetry shows about 400 servers across 200 organizations. Those attackers ran whoami, hostname and ipconfig. On December 1, Microsoft described {link:v1-101-0-the-attacker-read-the-config-file|an AI-assisted ISP break-in} that moved in minutes.</p>
+<p>CISA added the flaw to its exploited-vulnerabilities catalog on December 9, <a href="https://betanews.com/article/nemesiis-iis-flaw-exploited-after-patch/">Betanews</a> reports. Federal agencies have until December 12 to patch. The same catalog took a LiteLLM route on November 18. I wrote about it in {link:v1-93-0-the-test-endpoint-holds-every-upstream-key|the test endpoint post}. Betanews quotes Kevin Beaumont calling it "the first real and impactful AI assisted security vulnerability."</p>
+<h3>What I would check at home</h3>
+<p>I read the report as a checklist, because a logic bug lives in code somebody wrote. A model that reads code the way Codex read IIS will read mine too. I covered an earlier case where {link:v1-94-0-the-agents-found-it-in-eleven-minutes|autonomous agents found a zero-day}. The reader never gets tired.</p>
+<p>The Coen ERP has 120+ routes and role-based team permissions. I would walk the route list and ask which routes answer a request with no session. I would also call the routes behind the human review gate directly. No browser in the way. Then I would see whether the gate holds. A permissions bug is a logic bug. It needs no exotic request.</p>
+<p>JetDesk has three Pages Functions serving weather, winds aloft and fuel prices. Fuel prices sync between phones behind a PIN. I would send each function malformed input and read what comes back. Nobody pre-deploys mitigations for my Function code. I would read each one the way an attacker's model would.</p>
+<p>Atelier's usage ledger records cost and time for every request. A sprayed exploit looks like a pile of requests. I would check the ledger for bursts at hours when I was asleep. The ledger holds no prompts or answers. It shows me the shape of the traffic. That answers this question.</p>
+<blockquote>Every patch note is also a reading assignment for attackers.</blockquote>
+<p>You probably run a few services that take requests from strangers. A model would read those first, and it would read them tonight. Windows Server 2012 is on the affected list. Somebody is about to find out which closet theirs is in.</p>
+"""),
 ]
