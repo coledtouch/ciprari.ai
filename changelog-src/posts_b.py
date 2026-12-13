@@ -5365,4 +5365,40 @@ body="""
 <blockquote>The bug waited one token past the largest test case.</blockquote>
 <p>Seventy-six of those kernels gave the right answer on the input that exposed the bug. I have worked with contractors like that.</p>
 """),
+
+dict(
+slug="v1-109-1-rollout-report-dec-13",
+version="v1.109.1", date="2026-12-13", read="3 min", rollout=True,
+title="Rollout Report: ChatGPT learned to hang up",
+desc="OpenAI taught ChatGPT to end some conversations. Anthropic updated its risk report. Google rolled out Gemini agents for business. Nvidia hit a 2026 low.",
+keywords="Rollout Report, AI news weekly, ChatGPT violence safeguards, Anthropic risk report Model 7, Gemini agent for business, Nvidia 2026 low, OpenAI Dotmail",
+related=["v1-107-0-microsoft-files-the-agent-under-insider-threat", "v1-90-0-the-key-was-issued-for-a-finished-project", "v1-109-0-one-in-17-passing-kernels-unsafe"],
+svg_alt="A green CRT chat window titled CHATGPT with two dim message boxes labeled in-chat warning and account pause. An amber box below reads CONVERSATION ENDED above a blinking prompt.",
+svg_caption="ChatGPT learned to end some conversations on its own.",
+svg=_svg('''
+<rect x="110" y="24" width="420" height="220" fill="none" stroke="#33ff66" stroke-width="2"/><line x1="110" y1="52" x2="530" y2="52" stroke="#33ff66" stroke-width="2"/><text x="124" y="43" font-family="monospace" font-size="14" fill="#33ff66">CHATGPT</text><circle cx="506" cy="38" r="5" fill="none" stroke="#4fae7c"/><rect x="130" y="68" width="200" height="28" fill="none" stroke="#4fae7c"/><text x="142" y="87" font-family="monospace" font-size="12" fill="#4fae7c">in-chat warning</text><rect x="300" y="108" width="210" height="28" fill="none" stroke="#2d6b4a"/><text x="312" y="127" font-family="monospace" font-size="12" fill="#2d6b4a">account pause</text><rect x="130" y="148" width="380" height="40" fill="none" stroke="#ffd75e" stroke-width="2"/><text x="152" y="174" font-family="monospace" font-size="16" fill="#ffd75e">CONVERSATION ENDED</text><text x="130" y="222" font-family="monospace" font-size="12" fill="#33ff66">&gt; _</text><text x="320" y="285" font-family="monospace" font-size="12" fill="#4fae7c" text-anchor="middle">ChatGPT learned to end some conversations on its own.</text>
+'''),
+body="""
+<h3>ChatGPT can now hang up on you</h3>
+<p><a href="https://www.cnbc.com/2026/12/09/openai-chatgpt-violence-safeguards.html">CNBC's report</a> says OpenAI announced new ChatGPT interventions on Wednesday, December 9. They interrupt potentially harmful interactions sooner. OpenAI says it is still evaluating the protections. It plans to keep refining them.</p>
+<p>A <a href="https://dev.to/autonomous/ai-news-december-9-2026-1bbj">DEV Community summary</a> lists the tools. They include in-chat warnings, ending some conversations and temporary account pauses in limited cases. The <a href="https://www.newegg.com/insider/ai-news-this-week-december-7-11-2026">Newegg roundup</a> says the rollout is gradual. It says OpenAI built the interventions with Moonshot, a violence-prevention organization.</p>
+<p>Both sources describe ChatGPT. I would check whether any of this applies to API callers like Atelier. Atelier switches models when a provider is busy, out of credit or retired. I would also check what it does when a provider ends a chat on purpose.</p>
+<h3>Anthropic updated the risk report for a model it keeps home</h3>
+<p>On December 10, <a href="https://www.anthropic.com/news/risk-report-updates">Anthropic published updates</a> to two assessments in its August Risk Report. They cover alignment and AI R&amp;D risk. <a href="https://venturebeat.com/security/everything-we-know-so-far-about-anthropics-powerful-internal-model-7">VentureBeat's explainer</a> says there were two off-cycle updates. It ties them to Model 7, Anthropic's most capable system. VentureBeat says Anthropic has no plans to release it to the public.</p>
+<p><a href="https://www.ventureatlas.org/news/2026-12-10-anthropic-risk-report-update">Venture Atlas</a> reports that the update raises the misalignment and AI R&amp;D ratings. It says catastrophic misalignment risk now sits at "low". I have only read these summaries. If you build on a provider's API, the updates themselves are the thing to read.</p>
+<p>Anthropic is one of nine providers behind Atelier. Model 7 has no public release plans. I would not expect it in Atelier's model picker. Before a new Anthropic model joins a fallback chain, I would read both updates. I covered Anthropic's {link:v1-107-0-microsoft-files-the-agent-under-insider-threat|crypto-breaking ban} in an earlier post.</p>
+<h3>Google gave the coworkers badges</h3>
+<p>An <a href="https://aiagentstore.ai/ai-agent-news/this-week">AI Agents News digest</a> says Google announced a worldwide Gemini agent rollout for business. It also introduced coworker agents called minis. The digest says minis run continuous multi-step work in the cloud. Each one gets a dedicated, auditable identity.</p>
+<p><a href="https://valcyonix.substack.com/p/today-in-ai-10-december-2026">Valcyonix's December 10 briefing</a> says Google has begun rolling the agent out to businesses worldwide. Neither source gives pricing or a customer count, so I have none either.</p>
+<p>Coen ERP has role-based team permissions and a mandatory human review gate. If a mini ever touched something like it, I would check its role first. I would want its identity to end when the job ends. Barracuda's attacker used {link:v1-90-0-the-key-was-issued-for-a-finished-project|a key nobody retired}. An auditable identity still needs someone to retire it.</p>
+<h3>OpenAI gave the agents an inbox</h3>
+<p>A <a href="https://medium.com/@davidakpovi/ai-news-week-of-december-7-13-2026-d85cc48077c8">Medium weekly roundup</a> lists an item on OpenAI launching Dotmail. Per the headline, ChatGPT's AI agents now have their own email address. That one line is all the detail I have.</p>
+<p>Atelier's agent asks for approval before it drafts email. If an agent has its own address, I would look for the same step. I would also check who gets copied on its mail. You would want the answer before the first message goes out.</p>
+<h3>Nvidia hit its 2026 low on a Friday</h3>
+<p><a href="https://finance.yahoo.com/markets/stocks/articles/nvidia-stock-hits-2026-low-190000488.html">Yahoo Finance's report</a> says Nvidia stock hit its lowest level of 2026 on Friday, December 11. It traded near $125. Yahoo says roughly $2.8 trillion in market value has vanished since early October. It says mounting probes weigh on the shares.</p>
+<p><a href="https://www.npr.org/2026/12/11/nx-s1-6075896/the-news-roundup-for-december-11-2026">NPR's December 11 roundup</a> also covered a Justice Department case. The department charged a Chinese CEO with smuggling Nvidia AI chips into China. NPR says the alleged smuggling was on behalf of Megaspeed. It describes Megaspeed as a Singapore-based cloud computing company. A charge is an accusation until a court rules.</p>
+<p>Nvidia {link:v1-100-1-rollout-report-nov-29|brought back its CEO} on November 23. Its researchers later {link:v1-109-0-one-in-17-passing-kernels-unsafe|checked AI-written CUDA kernels}. Some kernels that passed their tests still had bugs. Atelier lists NVIDIA among its nine providers. I would check that every role has a second provider behind it.</p>
+<blockquote>Somebody's dashboard has been red since early October.</blockquote>
+<p>Atelier's agent asks before it sends, posts, drafts email, refunds, deploys or deletes anything. That is six verbs of politeness.</p>
+"""),
 ]
