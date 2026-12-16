@@ -5463,4 +5463,37 @@ body="""
 <blockquote>My Workers are small tenants in a building that just rented a floor.</blockquote>
 <p>Cloudflare did not name the customer. I have been calling it Gary.</p>
 """),
+
+dict(
+slug="v1-112-0-netflix-agent-approvals-nobody-understood",
+version="v1.112.0", date="2026-12-16", read="3 min",
+title="Netflix's agents asked for approvals nobody understood.",
+desc="Netflix published its agent sandbox design on December 15. Owners got approval prompts they did not understand. Here is how I would check my own gates.",
+keywords="Netflix AI agent sandbox, bubblewrap seatbelt, agent approval prompts, deny by default, learn mode, agent human review gate",
+related=["v1-99-0-the-settings-file-was-the-dropper", "v1-88-0-the-agent-log-held-keys", "v1-102-0-the-agent-signs-in-with-your-login"],
+svg_alt="A green CRT terminal box reading sandbox bubblewrap Linux seatbelt macOS and policy deny by default. Four exception ??? allow y lines follow, then an amber owner line asking what this is and answering allow y.",
+svg_caption="Netflix owners got approval requests for exceptions they did not understand.",
+svg=_svg('''
+<rect x="30" y="20" width="580" height="226" fill="none" stroke="#2d6b4a" stroke-width="2"/><text x="46" y="46" font-family="monospace" font-size="13" fill="#33ff66">sandbox: bubblewrap (Linux) / seatbelt (macOS)</text><text x="46" y="68" font-family="monospace" font-size="13" fill="#ffd75e">policy: deny by default</text><line x1="46" y1="80" x2="594" y2="80" stroke="#2d6b4a" stroke-width="1"/><text x="46" y="108" font-family="monospace" font-size="13" fill="#4fae7c">exception: ???            allow? y</text><text x="46" y="132" font-family="monospace" font-size="13" fill="#4fae7c">exception: ???            allow? y</text><text x="46" y="156" font-family="monospace" font-size="13" fill="#4fae7c">exception: ???            allow? y</text><text x="46" y="180" font-family="monospace" font-size="13" fill="#4fae7c">exception: ???            allow? y</text><text x="46" y="214" font-family="monospace" font-size="13" fill="#ffd75e">owner: what is this? allow? y_</text><text x="20" y="276" font-family="monospace" font-size="11" fill="#4fae7c">Netflix owners got approval requests for exceptions they did not understand.</text>
+'''),
+body="""
+<p>Netflix published a write-up on December 15 about how it sandboxes AI agents. It is on the <a href="https://netflixtechblog.medium.com/isolating-observing-and-controlling-ai-agents-c8f6e4c505e7">Netflix Tech Blog</a>. <a href="https://riorundown.substack.com/p/ai-news-dec-15-2026-agent-safety">Rio Rundown</a> listed it in its December 15 digest. You will want it if you have ever clicked Allow without reading the dialog.</p>
+<h3>One wrapper around every harness</h3>
+<p>Netflix lets developers pick their own agent harnesses and models. The sandbox had to work for all of them. Some harnesses ship a built-in sandbox. Netflix says those are tied to their own harness. It wanted one that fits coding agents and non-coding agents alike.</p>
+<p>The team used OS-native isolation. That is bubblewrap on Linux and seatbelt on macOS. Agents run on the user's own machine, inside a restricted profile. Claude Code reaches developers through a wrapper script. The wrapper starts the sandbox before the real binary.</p>
+<p>I like the placement. The lock sits outside the agent, so one policy covers every tool. In November Google disclosed that attackers {link:v1-99-0-the-settings-file-was-the-dropper|poisoned Claude Code settings files}. A hook in the agent's own config did the damage.</p>
+<p>Atelier switches to another model in the same role when a provider is busy. I would check that the fallback model hits the same approval gate as the first pick. A gate that belongs to one model is a gate with a gap.</p>
+<h3>Approvals nobody understood</h3>
+<p>Netflix first let owners of agent workloads set what their agents could do outside the runtime. The owners got approval requests for exceptions they did not understand. Their agents' work stopped over and over. Productivity took a hit.</p>
+<p>So Netflix built a learn mode. It watches an agent for days or weeks and learns its access patterns. Those become a durable deny-by-default policy. The post says learn mode did not fix the problem. One example: a job needed an SSH key, the sandbox denied it, and the job failed. The team then tried moving policies up from network rules to something easier to reason about.</p>
+<p>My opinion is that an approval you cannot read is a rubber stamp. OpenAI's Dots can {link:v1-102-0-the-agent-signs-in-with-your-login|use a saved login} and pay through Wallet with your approval each time. That is a lot of clicks. Atelier's agent asks before it sends, posts, drafts email, refunds, deploys or deletes. That list is short. I would check that each prompt names the action and the target. A tired person should get it in two seconds. I would also check the usage ledger. Requests that follow each other too fast were not read.</p>
+<p>I would check the Coen ERP review gate. It should say what changed before it offers the button. A gate with a button and no explanation is a speed bump with a logo.</p>
+<blockquote>An approval prompt nobody can read is a rubber stamp with a button.</blockquote>
+<h3>The cap lives in code</h3>
+<p>AI Trader keeps autopilot off by default, so each new order waits for my approval. The risk limits are hard caps in code. Every stock entry also gets a stop-loss order held at the broker. Say I thumb through an approval after a long day. The order still lands under the caps. That is the part I would copy into every agent I run.</p>
+<h3>Central logs have their own risk</h3>
+<p>Netflix now collects agent activity centrally. That gives it platform-wide visibility into what agents are doing. I get the appeal. A pile of agent traces is also a target. Cursor disclosed on November 13 that an attacker used a vendor key to {link:v1-88-0-the-agent-log-held-keys|copy agent traces}. Some held unredacted credentials.</p>
+<p>Atelier's usage ledger records cost and time per request. Nothing in it contains a prompt or an answer. A ledger of cost and time makes a dull target. I am fine with dull.</p>
+<p>My favorite detail in the Netflix post is the SSH key. The job needed it, the sandbox refused, and the job failed. Security worked exactly as designed, and somebody still had to go find the owner.</p>
+"""),
 ]
