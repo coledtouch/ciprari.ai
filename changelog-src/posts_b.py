@@ -5546,4 +5546,39 @@ body="""
 <blockquote>My fallback chain and the defendant list read like the same spreadsheet.</blockquote>
 <p>Somewhere a clerk in Rhode Island is about to learn how many model names there are.</p>
 """),
+
+dict(
+slug="v1-115-0-astra-guessed-four-of-five-covered-pins",
+version="v1.115.0", date="2026-12-19", read="3 min",
+title="A test had Astra guess four of five covered PINs.",
+desc="DesignArena says GPT-6.3 Astra guessed 4 of 5 phone passcodes from videos with the screen covered. OpenAI's own system card flags personal data as a weak spot.",
+keywords="GPT-6.3 Astra, Astra privacy, AI video privacy, PIN guessing AI, shredded documents AI, OpenAI system card",
+related=["v1-110-0-one-request-can-run-24-hours", "v1-114-0-four-states-sued-my-provider-list", "v1-104-0-the-breach-notice-said-ai-tools"],
+svg_alt="A phone outline with an amber box covering its screen, a webcam circle with lines to a green terminal panel listing 5 videos, 10 tries and 4 of 5 PINs guessed.",
+svg_caption="A covered screen, five webcam videos, four correct guesses.",
+svg=_svg('''
+<rect x="50" y="40" width="130" height="200" rx="16" fill="none" stroke="#33ff66" stroke-width="2"/><rect x="66" y="64" width="98" height="130" fill="none" stroke="#2d6b4a" stroke-width="1.5"/><rect x="60" y="100" width="110" height="56" fill="none" stroke="#ffd75e" stroke-width="2"/><text x="74" y="133" font-family="monospace" font-size="14" fill="#ffd75e">COVERED</text><circle cx="290" cy="60" r="14" fill="none" stroke="#33ff66" stroke-width="2"/><circle cx="290" cy="60" r="5" fill="#33ff66"/><text x="262" y="95" font-family="monospace" font-size="12" fill="#4fae7c">webcam</text><line x1="278" y1="70" x2="184" y2="120" stroke="#2d6b4a" stroke-width="1.5"/><line x1="302" y1="70" x2="362" y2="100" stroke="#2d6b4a" stroke-width="1.5"/><rect x="362" y="60" width="240" height="150" fill="none" stroke="#33ff66" stroke-width="2"/><text x="374" y="88" font-family="monospace" font-size="14" fill="#33ff66">videos: 5</text><text x="374" y="114" font-family="monospace" font-size="14" fill="#33ff66">tries per video: 10</text><text x="374" y="140" font-family="monospace" font-size="14" fill="#33ff66">PINs guessed: 4 of 5</text><text x="374" y="178" font-family="monospace" font-size="16" fill="#ffd75e">&gt; PIN ????_</text><text x="20" y="284" font-family="monospace" font-size="12" fill="#4fae7c">A covered screen, five webcam videos, four correct guesses.</text>
+'''),
+body="""
+<p>OpenAI introduced GPT-6.3 Astra on December 11. <a href="https://stockanalysis.com/news/openai-astra-privacy-video-tests/">StockAnalysis</a> describes it as the first OpenAI model that takes in sound and motion directly. Earlier models worked from a transcript or still frames. I covered its {link:v1-110-0-one-request-can-run-24-hours|24-hour persistent mode} on December 14. This week people pointed it at video, and the results got strange.</p>
+<h3>Five webcam videos and a covered screen</h3>
+<p>DesignArena ran a test with five videos filmed on a MacBook webcam. The phone screen was fully covered in each. <a href="https://www.digitaltoday.co.kr/en/view/140746/gpt-63-astra-privacy-concerns-grow-after-test-says-it-guessed-passwords-from-obscured-videos">Digital Today</a> reports Astra guessed the passcode within 10 tries in four of the five.</p>
+<p>Five videos is a small sample. I would not write a security policy around it. Other demos claim more. <a href="https://www.techradar.com/ai-platforms-assistants/openais-new-gpt-6-3-astra-can-guess-your-phone-pin-just-by-watching-you-type-and-its-becoming-a-privacy-nightmare">TechRadar</a> lists handwriting read from pen movement and lips read from silent clips.</p>
+<p>One user told <a href="https://decrypt.co/385260/reading-lips-guessing-pins-gpt-6-3-astra-getting-creepy">Decrypt</a> that Astra got the phrase Hello World right, capital letters included. The recording showed only a hand and the top of a pen. Decrypt also says blind tests show limits on the lip-reading claim.</p>
+<p><a href="https://betanews.com/article/gpt-6-3-astra-lip-reading-pin-demo-test/">BetaNews</a> points out that OpenAI&#39;s system card covers neither lip-reading nor PIN inference. <a href="https://cybersecuritynews.com/gpt-6-3-astra-guess-your-phone-pin/">Cyber Security News</a> adds that the card rates Astra Critical for cyber ability. That rating has nothing to do with PINs.</p>
+<h3>The cross-cut shredder had a bad week</h3>
+<p>Thijs Simonian, a former OpenAI intern, shredded four documents with a cross-cut shredder. <a href="https://www.xda-developers.com/someone-used-openai-gpt-6-3-astra-reconstruct-shredded-documents-from-pile-of-cut-up-paper/">XDA Developers</a> reports he scanned the pile with a phone camera. Astra rebuilt the documents in about 20 minutes.</p>
+<p>Decrypt says Astra recovered an invoice, a tax form and a mock Social Security card. It also recovered a golden retriever photo. <a href="https://www.techradar.com/ai-platforms-assistants/chatgpt/think-your-paper-shredder-keeps-your-personal-information-safe-gpt-6-3-astra-reconstructed-4-shredded-documents-from-a-pile-of-paper-fragments-in-just-20-minutes">TechRadar&#39;s shredder piece</a> adds that the run needed human help.</p>
+<p>Then he went bigger. <a href="https://tech.yahoo.com/ai/chatgpt/articles/ai-rebuilds-shredded-epstein-files-192448580.html">USA Today</a> reported on December 18 that he uploaded 109 pages of photos. They showed 182 shredded FBI files. Asked how people can use the model safely, OpenAI pointed to its usage policies. That company was also named in the {link:v1-114-0-four-states-sued-my-provider-list|state attorneys general lawsuit} on December 16.</p>
+<h3>What OpenAI&#39;s own numbers say</h3>
+<p><a href="https://www.ibtimes.co.uk/gpt-6-3-astra-demos-privacy-fears-hidden-pins-1839589">IBTimes</a> reports the system card gives Astra a 79.2% safe-response rate on personal data. That is in hard video tests. Advanced Voice Mode scored 82.4%. Personal data was the only one of six categories where Astra scored lower.</p>
+<p>The one weak score on OpenAI&#39;s sheet sits on the topic the viral clips keep hitting. I would read the system card first and the clips second.</p>
+<h3>What I would check in my own frames</h3>
+<p>Anything that records you doing something carries more than the thing it was pointed at. A hand on a keypad is one example. A kitchen counter is another.</p>
+<p>The AR measuring in estimate.pro keeps its frames on the phone. I like that detail more this week. A model cannot watch a video that stays on the phone.</p>
+<p>North Point Construction takes customer photos and renders a finished project from them. I would check what else sits in those frames. Mail on the counter, a laptop screen, a reflection in the window. Customers take these photos in their own homes, and nobody tidies for a camera. I would run a dozen test photos through Astra. Then I would see what it reads off the background. I would add a line to the upload step asking people to clear the counter first.</p>
+<p>Keep Fix Cut sends dating-profile photos to Claude, which grades each one keep, fix or cut. Uploads are not saved. I would check what the background gives away. A house number is one example. A badge on a lanyard is another.</p>
+<blockquote>Somewhere a cross-cut shredder is having a very quiet week.</blockquote>
+<p>The golden retriever came back too. Nobody has reported whether it was a good dog.</p>
+"""),
 ]
