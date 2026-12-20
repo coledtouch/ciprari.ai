@@ -5581,4 +5581,61 @@ body="""
 <blockquote>Somewhere a cross-cut shredder is having a very quiet week.</blockquote>
 <p>The golden retriever came back too. Nobody has reported whether it was a good dog.</p>
 """),
+
+dict(
+slug="v1-115-1-rollout-report-dec-20",
+version="v1.115.1", date="2026-12-20", read="4 min", rollout=True,
+title="Rollout Report: Attackers went through Vite dev servers for AI keys",
+desc="Attackers went after AI keys on public Vite servers. The DOJ confirmed an IIS-flaw breach. Cloudflare added OIDC bindings and Cloudflare Everywhere.",
+keywords="Rollout Report, AI news weekly, Vite CVE-2026-140097, NemesIIS Justice Department, Cloudflare OIDC bindings, Cloudflare Everywhere, ChatGPT agent blocking",
+related=["v1-108-0-one-request-ran-code-on-iis", "v1-111-0-cloudflare-sold-one-customer-its-own-cpus", "v1-102-0-the-agent-signs-in-with-your-login"],
+svg_alt="A green CRT outline of a server labeled vite dev server with an amber open sign. Four amber lines run to boxes labeled OpenAI keys, Anthropic keys, Gemini keys and GitHub tokens.",
+svg_caption="The dev server was open for business and the keys were on the shelf.",
+svg=_svg('''
+<rect x="40" y="40" width="200" height="190" fill="none" stroke="#33ff66" stroke-width="2"/>
+<line x1="40" y1="70" x2="240" y2="70" stroke="#33ff66" stroke-width="2"/>
+<text x="56" y="62" font-family="monospace" font-size="14" fill="#33ff66">vite dev server</text>
+<rect x="70" y="100" width="140" height="26" fill="none" stroke="#4fae7c" stroke-width="1.5"/>
+<rect x="70" y="140" width="140" height="26" fill="none" stroke="#4fae7c" stroke-width="1.5"/>
+<circle cx="190" cy="113" r="4" fill="#33ff66"/>
+<circle cx="190" cy="153" r="4" fill="#33ff66"/>
+<rect x="90" y="186" width="100" height="30" fill="none" stroke="#ffd75e" stroke-width="2"/>
+<text x="118" y="206" font-family="monospace" font-size="16" fill="#ffd75e">open</text>
+<text x="40" y="28" font-family="monospace" font-size="14" fill="#4fae7c">CVE-2026-140097</text>
+<line x1="240" y1="100" x2="380" y2="100" stroke="#ffd75e" stroke-width="2"/>
+<line x1="240" y1="140" x2="380" y2="140" stroke="#ffd75e" stroke-width="2"/>
+<line x1="240" y1="180" x2="380" y2="180" stroke="#ffd75e" stroke-width="2"/>
+<line x1="240" y1="220" x2="380" y2="220" stroke="#ffd75e" stroke-width="2"/>
+<rect x="390" y="86" width="200" height="28" fill="none" stroke="#33ff66" stroke-width="1.5"/>
+<text x="402" y="105" font-family="monospace" font-size="14" fill="#33ff66">OpenAI keys</text>
+<rect x="390" y="126" width="200" height="28" fill="none" stroke="#33ff66" stroke-width="1.5"/>
+<text x="402" y="145" font-family="monospace" font-size="14" fill="#33ff66">Anthropic keys</text>
+<rect x="390" y="166" width="200" height="28" fill="none" stroke="#33ff66" stroke-width="1.5"/>
+<text x="402" y="185" font-family="monospace" font-size="14" fill="#33ff66">Gemini keys</text>
+<rect x="390" y="206" width="200" height="28" fill="none" stroke="#2d6b4a" stroke-width="1.5"/>
+<text x="402" y="225" font-family="monospace" font-size="14" fill="#4fae7c">GitHub tokens</text>
+<text x="40" y="280" font-family="monospace" font-size="11" fill="#4fae7c">The dev server was open for business and the keys were on the shelf.</text>
+'''),
+body="""
+<h3>The Justice Department confirmed a breach through the IIS flaw</h3>
+<p><a href="https://www.bleepingcomputer.com/news/security/us-justice-department-confirms-cyberattack-amid-ai-hacking-wave/">BleepingComputer reported</a> on December 16 that the Justice Department is investigating a breach. Attackers got into its emergency communications system. The report ties the breach to an AI-powered attack that used NemesIIS, tracked as CVE-2026-142748.</p>
+<p>The same report collects three counts from three firms. SOCRadar says exposed attacker logs show successful exploitation at 96 organizations, mostly US government bodies. Huntress reported on December 12 that attacks hit at least 3,395 servers across 3,066 organizations. Infrawatch says a threat actor compromised 81 US government servers. It believes the actor used the ARTEX penetration testing framework. It took under 13 hours.</p>
+<p>I would not add those numbers together. They come from different sources and count different things. Searchlight Cyber found this flaw with OpenAI's models, which I covered in {link:v1-108-0-one-request-ran-code-on-iis|the one-request IIS flaw}. Under 13 hours is shorter than most change-approval queues. If you run IIS, you can check your patch status before anyone asks.</p>
+<h3>Cloudflare keeps provider tokens out of the Worker</h3>
+<p>Cloudflare announced OIDC bindings for Workers on December 16, according to <a href="https://mlq.ai/news/cloudflare-launches-oidc-bindings-for-workers-to-keep-cloud-and-ai-tokens-out-of-app-memory/">MLQ.ai</a>. The two bindings have built-in support for AWS, Google Cloud, Anthropic and OpenAI. Custom internal APIs work too. Cloudflare signs five-minute OIDC tokens and exchanges credentials outside application memory. The Worker never sees the raw token. The stated aim is to keep log leaks and SSRF from exposing those secrets.</p>
+<p>Atelier runs on one Cloudflare Worker and calls each provider's API directly. Anthropic and OpenAI are two of its nine providers. I would check how those two keys are held today. Then I would check whether the binding could take them over.</p>
+<p>I would also check whether the Google Cloud support reaches Gemini. The usage ledger records cost and time per request. I would confirm that a binding still lets it attribute each call to a provider.</p>
+<h3>Cloudflare will rent you the control plane</h3>
+<p><a href="https://runtimewire.com/article/cloudflare-announced-cloudflare-everywhere-letting-select-organizations-run-its">RuntimeWire reports</a> that Cloudflare announced Cloudflare Everywhere on December 14. Select organizations and sovereign entities can run Workers, Durable Objects and containers on their own infrastructure. Cloudflare supplies the control plane. The report says this takes the developer platform off Cloudflare's own network for the first time. The same day brought the {link:v1-111-0-cloudflare-sold-one-customer-its-own-cpus|dedicated hardware deal} with an unnamed AI company.</p>
+<p>Atelier keeps Relay, Ledger and Guard in Durable Objects. I would read the Everywhere terms closely. I want to know what a Durable Object still needs from the control plane. The report names select organizations and sovereign entities. I am neither, so I would be reading as a spectator.</p>
+<h3>Websites let more ChatGPT agents through</h3>
+<p>The <a href="https://theneuron.ai/digest/everything-that-happened-in-ai-today-december-17-2026/">Neuron digest</a> for December 17 says OpenAI reported less website blocking of its ChatGPT agents. The drop was more than half across the top 1,000 websites. It happened over a few weeks in November. The digest adds that OpenAI is developing ways to prove an agent represents a real user. It is discussing checkout approvals with Shopify. The digest says OpenAI wants simpler agents in 2027.</p>
+<p>OpenAI's Dots already {link:v1-102-0-the-agent-signs-in-with-your-login|use a saved login} and ask you before paying. Atelier's agent stops for approval before it sends, posts, drafts email, refunds, deploys or deletes anything. Keep Fix Cut caps each IP at 4 scans a minute. I would check how that limit treats an agent sharing an address with other visitors. Keep Fix Cut sends each photo to Claude. A burst of agent scans would cost real tokens. I would watch the token cost in its analytics.</p>
+<h3>Attackers went through Vite dev servers for AI keys</h3>
+<p><a href="https://www.helpnetsecurity.com/2026/12/15/cve-2026-140097-vite-dev-server-vulnerability-exploited/">Help Net Security</a> reported on December 15 on a warning from threat intelligence firm Lupovis. Attackers are going after public Vite development servers. The bug is CVE-2026-140097. An unauthenticated attacker can run code with one crafted HTTP request. It was disclosed on GitHub on November 10. CISA added it to its Known Exploited Vulnerabilities catalog on December 11. Federal civilian agencies had until December 14 to mitigate it.</p>
+<p>The timeline comes from Lupovis. The earliest payloads went straight for environment variables. A full backdoor appeared on December 2. Help Net's own heading says exploitation began weeks before CISA's warning. Mass scanning started December 5. The targets include OpenAI, Anthropic and Gemini keys, plus Claude and Codex credential files. AWS, GCP, Kubernetes and GitHub tokens are on the list too. <a href="https://aiweekly.co/ai-news-today/edition/2026-12-15">AI Weekly</a> adds a CVSS score of 9.1. It names Google Antigravity and the Gemini CLI among the credential targets.</p>
+<p>You have seen what a stolen key costs. Railway says attackers who stole customer secrets ran up {link:v1-105-0-the-stolen-keys-ran-up-740000|about $740,000 in AI charges}. Atelier is plain JavaScript with no build step. I would still check every machine I develop on for a dev server listening past localhost. Then I would check which keys sit in its environment variables.</p>
+<blockquote>A dev server on the public internet is production with worse manners.</blockquote>
+<p>The same activity also went after Kubernetes and GitHub tokens. Whoever wrote that list was thorough.</p>
+"""),
 ]
