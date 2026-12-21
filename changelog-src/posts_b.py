@@ -5638,4 +5638,35 @@ body="""
 <blockquote>A dev server on the public internet is production with worse manners.</blockquote>
 <p>The same activity also went after Kubernetes and GitHub tokens. Whoever wrote that list was thorough.</p>
 """),
+
+dict(
+slug="v1-116-0-next-opus-hands-questions-to-older-model",
+version="v1.116.0", date="2026-12-21", read="3 min",
+title="Anthropic's next Opus will hand some questions to an older model.",
+desc="Anthropic said on December 18 its next Opus will block LLM pretraining research. It will fall back to an earlier model. I would check what my ledgers record.",
+keywords="Anthropic next Opus, pretraining research block, model fallback, Claude Opus 5.5, AI model fallback ledger, Atelier, AI Trader",
+related=["v1-109-0-one-in-17-passing-kernels-unsafe", "v1-107-0-microsoft-files-the-agent-under-insider-threat"],
+svg_alt="A green CRT terminal. A pretraining question gets an amber BLOCKED line, then a fallback to an earlier Claude model, then a ledger line asking which model answered.",
+svg_caption="A blocked request falls back to an earlier model, and the notice shows.",
+svg=_svg('''
+<rect x="40" y="30" width="560" height="220" fill="none" stroke="#2d6b4a" stroke-width="2"/><text x="60" y="62" font-family="monospace" font-size="16" fill="#33ff66">$ ask: LLM pretraining question</text><text x="60" y="100" font-family="monospace" font-size="16" fill="#ffd75e">&gt; next Opus: BLOCKED</text><line x1="80" y1="112" x2="80" y2="146" stroke="#4fae7c" stroke-width="2"/><line x1="80" y1="146" x2="110" y2="146" stroke="#4fae7c" stroke-width="2"/><text x="120" y="152" font-family="monospace" font-size="16" fill="#33ff66">fallback: earlier Claude model</text><text x="60" y="196" font-family="monospace" font-size="16" fill="#4fae7c">ledger: which model answered?</text><text x="60" y="228" font-family="monospace" font-size="16" fill="#ffd75e">_</text><text x="20" y="282" font-family="monospace" font-size="12" fill="#4fae7c">A blocked request falls back to an earlier model, and the notice shows.</text>
+'''),
+body="""
+<p>Anthropic published a post on December 18 about its next Opus model. <a href="https://steamdb.com/en/ai/anthropic-blocks-pretraining-research-claude">SteamDB's write-up</a> lists what that model will refuse. The blocked areas are LLM pretraining data, tokenizers, architectures, optimizers and scaling, at all model sizes. Anthropic expects the safeguards to touch fewer than 0.006% of Opus sessions. The post says they may also catch legitimate work. Examples include designing new cryptography and number theory research.</p>
+<p>The post gives no release date for the next Opus. It also names no model that takes over. That second gap is the one I keep staring at.</p>
+<h3>The fallback gets a notice</h3>
+<p>A blocked request falls back to an earlier Claude model. <a href="https://gizmodo.com/some-legitimate-research-will-be-blocked-anthropic-adds-unpopular-new-safegaurd-2000854556">Gizmodo</a> quotes Sam McCandlish saying the fallback is automatic in Anthropic's apps. API developers can opt in. He also says some legitimate research will be blocked, and sometimes unrelated work too.</p>
+<p>I like that Anthropic announced the false positives before launch. I would rather read about false positives in a post than find them at 2 a.m. A visible notice is also the right default. A silent downgrade is how you end up debugging the wrong model for a week.</p>
+<h3>The author gets a hall pass</h3>
+<p><a href="https://thenextweb.com/news/anthropic-claude-pretraining-research-block-next-opus">The Next Web</a> reports that Anthropic's own research models carry no such limit. Critics from Hugging Face to Epic call the move anti-competitive. The same report says Anthropic trains its public models to improve more slowly at pretraining methods. That covers architectures and kernels too. The change dates from Fable 5.2.</p>
+<p>I think the exemption is the weak spot. A safeguard that applies to everyone but its author will draw this exact argument. Anthropic's reasoning, in McCandlish's words, is about compute multipliers. The compute argument is serious. I want the full policy text before I defend any of it.</p>
+<p>Kernel work sits on that slowed list too. Nvidia researchers checked 2,876 {link:v1-109-0-one-in-17-passing-kernels-unsafe|AI-written CUDA kernels} and found 5.9% had confirmed memory or thread bugs. Cryptography was already touchy at Anthropic. It barred {link:v1-107-0-microsoft-files-the-agent-under-insider-threat|crypto-breaking use} on December 8.</p>
+<h3>Where this lands in my stack</h3>
+<p>When a provider is busy, out of credit or retired, Atelier switches models. The replacement has the same role. A provider-side fallback adds a second switch on top of mine. Two switches can disagree about who answered.</p>
+<p>So I would check the usage ledger. I would check whether each row names the model that actually answered. A fallback model may cost and run differently. I would also decide where a blocked request goes. It could drop to an earlier Claude or hop to another provider. On the API that choice starts as an opt-in, so it is mine to make.</p>
+<p>AI Trader is the other place I would look. Before a buy, it wants Claude and Grok in agreement by default. If Claude falls back, the agreement is between Grok and an older Claude. The system stores every AI decision with its inputs, output and cost. I would check that the stored record names the model that voted. A stock prompt has no reason to mention tokenizers. I do not expect the block to fire. I would still want the record.</p>
+<blockquote>A fallback you can see is a fallback you can put in a ledger.</blockquote>
+<p>You may run something similar, with one vendor and one model name in a config file. The config file will keep saying the old name after the vendor has swapped it. That is a bad place to learn which model wrote the answer.</p>
+<p>One more thing I would check is the notice itself. The app and the API may show different things, and the ledger would tell me which. My prompts mention tokens only when the invoice does.</p>
+"""),
 ]
