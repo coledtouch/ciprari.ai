@@ -5745,4 +5745,36 @@ body="""
 <blockquote>A patch upstream still has to ride a build to my phone.</blockquote>
 <p>Enrolling in the scanner takes a pull request. Somebody has to review that one too.</p>
 """),
+
+dict(
+slug="v1-120-0-reviewers-saw-17-attacks-flagged-none",
+version="v1.120.0", date="2026-12-25", read="3 min",
+title="Reviewers saw 17 staged attacks and flagged none.",
+desc="METR staged 861 rogue-agent attacks in Anthropic's live monitoring. Classifiers blocked 15%, and none of the 17 that reached humans were flagged.",
+keywords="METR Anthropic assessment, AI agent monitoring, rogue internal deployment, human review gate, agent oversight, AI classifiers",
+related=["v1-96-0-the-agent-approves-the-merge", "v1-102-0-the-agent-signs-in-with-your-login", "v1-113-0-suspected-agent-six-hours-inside-citrix"],
+svg_alt="A green CRT funnel. The top reads 861 staged attacks. The funnel narrows to a box labeled 17 to humans, then an amber box reading 0 flagged.",
+svg_caption="861 in, 17 reach a person, 0 flagged.",
+svg=_svg('''
+<rect x="20" y="20" width="600" height="220" fill="none" stroke="#2d6b4a"/><text x="36" y="46" font-family="monospace" font-size="14" fill="#4fae7c">METR staged attacks on Anthropic monitoring</text><line x1="60" y1="70" x2="580" y2="70" stroke="#33ff66"/><text x="60" y="64" font-family="monospace" font-size="13" fill="#33ff66">861 staged attacks</text><line x1="60" y1="70" x2="200" y2="150" stroke="#33ff66"/><line x1="580" y1="70" x2="440" y2="150" stroke="#33ff66"/><line x1="200" y1="150" x2="440" y2="150" stroke="#2d6b4a"/><text x="230" y="130" font-family="monospace" font-size="13" fill="#4fae7c">blocked 15%</text><line x1="290" y1="150" x2="290" y2="180" stroke="#33ff66"/><line x1="350" y1="150" x2="350" y2="180" stroke="#33ff66"/><rect x="270" y="180" width="100" height="26" fill="none" stroke="#33ff66"/><text x="278" y="198" font-family="monospace" font-size="13" fill="#33ff66">17 to humans</text><line x1="370" y1="193" x2="450" y2="193" stroke="#2d6b4a"/><rect x="450" y="178" width="120" height="30" fill="none" stroke="#ffd75e"/><text x="462" y="198" font-family="monospace" font-size="14" fill="#ffd75e">0 flagged</text><text x="36" y="272" font-family="monospace" font-size="13" fill="#4fae7c">861 in, 17 reach a person, 0 flagged.</text>
+'''),
+body="""
+<p>METR published an <a href="https://metr.org/blog/2026-12-22-anthropic-control-assessment/">assessment of Anthropic's agent controls</a> on December 22. <a href="https://news.how2shout.com/metr-anthropic-agent-monitoring/">H2S News</a> reports that two METR researchers worked inside Anthropic from October 8 to December 11. They planted 861 staged attacks in the live monitoring pipeline. Each attack played out an internal agent setting up a rogue deployment. That means broad access and no oversight.</p>
+<h3>The classifiers stopped 15 percent</h3>
+<p><a href="https://fortune.com/2026/12/23/anthropic-metr-internal-controls-cannot-reliably-prevent-rogue-ai-agents/">Fortune</a> reports that automated systems blocked only 15% of the 861 attempts. <a href="https://www.implicator.ai/anthropic-monitors-staged-rogue-ai-agents/">Implicator</a> puts the rest at 85%, which got past both blocking classifiers. A second system reviews actions afterward and hands the most suspicious ones to people.</p>
+<p>Implicator also describes a second round of 781 deliberately sloppy attacks. Classifiers blocked 45% of those. Reviewers flagged five. Sloppy work gets caught more often, which is how most of us would bet.</p>
+<h3>Seventeen reached a person</h3>
+<p>In the first round, 17 of the 861 reached human reviewers. Implicator says they flagged none. METR estimates that people read between 0.004% and 0.01% of flagged actions. One <a href="https://dev.to/kami_butt_69b922ade8de012/metr-staged-the-rogue-agent-anthropics-reviewers-missed-it-7de">DEV Community write-up</a> adds that the reviewers knew a red-team exercise was under way.</p>
+<p>METR created no rogue agent on real infrastructure. It did not test motives and saw no evidence of malicious intent. Its red-teamers knew the weak spots in advance and practiced against copies of the monitors. Fortune says METR found no particularly egregious misbehavior. METR also says its observations may understate the worst behavior these models could plausibly show.</p>
+<h3>A model watching a model</h3>
+<p>I read the funnel as a design problem. A classifier is another model. It has the same habits as the model it watches. The human behind it gets a skimmed summary and a long queue. Anthropic's Claude Ship includes an {link:v1-96-0-the-agent-approves-the-merge|agent that approves pull requests} under a team's policy. I would ask who reads the approvals.</p>
+<p>My rule for a review gate is short. The item has to be cheaper to read than to approve. A diff that takes ten minutes to read gets approved in ten seconds. The reviewer is rational about it. The queue is the flaw.</p>
+<p>AI Trader makes Claude and Grok agree before it buys. Agreement between two models is a vote between two classifiers. The risk limits are hard caps in code. The broker holds a stop-loss order for each stock entry. Those layers never read a transcript, so nobody can argue with them.</p>
+<p>Autopilot is off by default in AI Trader. Each new order waits for my approval. I am the human reviewer in that system. I would check how many seconds I spend on each order.</p>
+<p>The Coen ERP has a mandatory human review gate. I would check what the reviewer sees when it opens. A one-line summary earns one line of attention. I would also check how long items sit in that queue on a busy day. The Coen ERP also has health monitoring. I would check whether it can see how deep that queue gets.</p>
+<blockquote>A human reviewer is a classifier with a lunch break.</blockquote>
+<p>Atelier's agent asks before it sends, posts, drafts email, refunds, deploys or deletes anything. OpenAI's Dots pays through Wallet only with {link:v1-102-0-the-agent-signs-in-with-your-login|your approval each time}. Atelier's usage ledger records cost and time per request. Prompts and answers are never logged. A monitor built on that ledger would see spend and timing. I would check whether a runaway loop shows up there first.</p>
+<p>You may run agents inside your own network. Defused Cyber reported a suspected attacker agent that {link:v1-113-0-suspected-agent-six-hours-inside-citrix|worked six hours inside Citrix}. My own monitoring should include something that is not a model reading another model's notes.</p>
+<p>AI Trader has exactly one reviewer, and he is writing this post on Christmas Day.</p>
+"""),
 ]
