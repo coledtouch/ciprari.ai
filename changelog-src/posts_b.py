@@ -5958,4 +5958,96 @@ svg=_svg('''
 body="""
 <p>Attackers are exploiting a maximum-severity flaw in ByteDance's UI-TARS. It is an open-source agent that <a href="https://www.bleepingcomputer.com/news/security/hackers-exploit-critical-rce-flaw-in-bytedance-ai-agent/">operates a computer through its screen</a>. BleepingComputer reported it on December 29. The bug is tracked as CVE-2026-81735. It sits in the MCP servers bundled with the project.</p><p>When those servers run in HTTP mode, they listen on every network interface. They never ask who is calling. A caller can run commands as whoever started the server. An agent built to click through a desktop has hands on the whole machine.</p><h3>The fix is in the repo</h3><p>ByteDance fixed the bug on July 1. The npm packages never got the update. BleepingComputer says the latest version, 1.2.4, still carries the flaw. A <a href="https://labs.cloudsecurityalliance.org/research/frontier-ready-daily-20261230/">Cloud Security Alliance digest</a> puts the CVSS score at 10.0. It adds that Pluto Security reported the bug in June 2026.</p><p>VulnCheck added the flaw to its Known Exploited Vulnerabilities list on December 26. It had seen exploitation attempts against its canary network. <a href="https://news.lavx.hu/article/hackers-actively-exploit-unpatched-cvss-10-0-flaw-in-three-bytedance-ui-tars-npm-packages">Lavx's write-up</a> says three npm packages are affected. It also says VulnCheck is withholding exploit details. No public source says how the attacks work.</p><p>Lavx sketches a hypothetical chain. A crafted page in Firefox 152 uses DNS rebinding to run a command there. A second call then reaches the MCP server.</p><p>The fix was written and merged. Then it sat in a repository while the install command pulled the old code. You can read the changelog all day and learn nothing about what npm hands you.</p><h3>Two places hold the code</h3><p>I count a patch as shipped when the registry serves it. A commit on GitHub is a note to self. The repo says July 1. The registry says 1.2.4. They are describing different software.</p><p>It has the same shape as the {link:v1-118-0-ten-thousand-fake-skills-told-agents-run-stealer|fake skills that ran a stealer}. Agents run what the package manager gives them. The package manager gives them what somebody published. The publish step is where this one broke.</p><p>Anthropic's scanner sent reports to maintainers, and {link:v1-119-0-scanner-sent-85077-reports-quarter-patched|maintainers patched a quarter of them}. Patched in the repo is the first half of the job. Somebody still has to cut the release.</p><h3>Where I would look on my side</h3><p>Atelier's agent asks me before it sends, posts, drafts email, refunds, deploys or deletes. That gate stands in front of the agent. I would check that no tool server sits beside it. Any server there should answer only on loopback. An approval prompt cannot guard a port it never sees.</p><p>PocketPGP bundles OpenPGP.js. I would check that the copy I ship matches a published release. A commit I liked the look of would fail that test. The Android app has no network permission, and there is no server anywhere. It has no port to forget about.</p><p>For any tool server, I would run one command before anything else. It lists which address the process is bound to. Loopback is fine. All interfaces gets a ticket with my name on it.</p><p>Three packages means three places to look. I would check each one by name. The fix may not have travelled with the others.</p><p>I would also compare dates. Take the fix commit and the release that claims to include it. If the release is older than the commit, the fix has not shipped.</p><p>{link:v1-121-0-papercut-told-customers-unplug-print-servers|PaperCut told customers to pull servers} off the internet when attackers came for them. The CSA digest plans to watch for ByteDance or npm to publish or pull the packages. Until that happens, you have to do the pulling yourself.</p><blockquote>A merged fix is a rumor until the registry says so.</blockquote><p>Somewhere a tool server is listening on every interface and feeling very popular.</p>
 """),
+
+dict(
+slug="v1-127-0-happy-2027-the-help-we-dont-know",
+version="v1.127.0", date="2027-01-02", read="4 min",
+title="Happy 2027: the help we don't know we're giving yet.",
+desc="A guy built AI apps for his brother and accidentally helped strangers. Now Ben types, picks shows, and plays football with two buttons by his head.",
+keywords="assistive technology, switch access, AI accessibility, vibe coding, disability tech, indie AI apps, Reddit story",
+related=["v1-87-0-the-agent-cannot-check-the-box", "v1-100-0-the-agent-needs-your-signature", "v1-96-0-the-agent-approves-the-merge"],
+svg_alt="A tablet asking Is it Spider-Man next to two big switch buttons, one labeled YES and one labeled ALSO YES.",
+svg_caption="Two buttons. One decade lost. One year of fixes.",
+svg=_svg('''
+<rect x="0" y="0" width="640" height="300" fill="#04120a"/>
+<rect x="40" y="60" width="160" height="160" rx="16" fill="#33ff66"/>
+<text x="120" y="150" font-family="monospace" font-size="20" fill="#2d6b4a" text-anchor="middle">YES</text>
+<rect x="240" y="60" width="160" height="160" rx="16" fill="#2d6b4a"/>
+<text x="320" y="145" font-family="monospace" font-size="16" fill="#33ff66" text-anchor="middle">ALSO YES</text>
+<text x="320" y="170" font-family="monospace" font-size="10" fill="#4fae7c" text-anchor="middle">(no button untested)</text>
+<rect x="460" y="40" width="150" height="100" rx="8" fill="#000000" stroke="#4fae7c"/>
+<text x="535" y="80" font-family="monospace" font-size="12" fill="#ffd75e" text-anchor="middle">IS IT</text>
+<text x="535" y="100" font-family="monospace" font-size="12" fill="#ffd75e" text-anchor="middle">SPIDER-MAN?</text>
+<text x="320" y="260" font-family="monospace" font-size="14" fill="#4fae7c" text-anchor="middle">Two buttons. One decade lost. One year of fixes.</text>
+'''),
+body="""
+<p>Happy New Year. The best AI story I saw in 2026 wasn't a launch or a benchmark. A guy built apps for his brother. They ended up helping people he'll never meet.</p>
+
+<p>Ben has a rare progressive condition. He can't walk, talk or use his hands. For years, he answered his family yes or no by turning his head.</p>
+
+<p>Two years ago his brother started building tools for him with AI. He had no programming experience. Ben tested every version with two buttons by his head. Now Ben types, picks his own shows and plays a full season of football. Hundreds of other people use the same free tools every month.</p>
+
+<h3>The original post and video</h3>
+
+<p>Ben's brother posted the update to r/MadeMeSmile. It's called <a href="https://www.reddit.com/r/MadeMeSmile/s/CY6f3cmNFV">"2 Years Later: Vibe Coding Access with My Brother, Ben"</a>. The post and the three-minute video are theirs. Watch it there.</p>
+
+<p>Ben went nearly a decade without access, according to the post. The family tried eye tracking, head tracking and more. Nothing worked until they built their own setup around two buttons.</p>
+
+<p>What the video shows:</p>
+
+<ul>
+<li>Ben's first test app: two big buttons and a tablet asking "Is it Spider-Man?" He hits yes.</li>
+<li>A few months in, Ben types his first message: I CAN TALK NOW.</li>
+<li>A menu of shows and movies Ben can pick from himself.</li>
+<li>A football game where Ben calls his own plays. He used to love Madden, but its menus need too many buttons.</li>
+<li>More than 40 games and activities, each playable with one switch.</li>
+</ul>
+
+<p>The family runs a volunteer nonprofit. Everything they make is free. The post points to <a href="https://switchedgames.org">switchedgames.org</a>. The video points to <a href="https://bennyshub.com">bennyshub.com</a>.</p>
+
+<h3>The help nobody planned</h3>
+
+<p>Ben's brother wasn't trying to start anything. He wanted Ben to pick a show without twenty yes-or-no questions.</p>
+
+<p>He built it the simple way. Sit with Ben, come up with an idea and have AI write it. Let Ben try it, then fix what didn't work. Every version was made for one person.</p>
+
+<p>Then they put it online for free. Other families found it. Their feedback led to new settings for the switches. Now strangers use tools built for Ben.</p>
+
+<p>Nobody planned that part. It came from building for one person and sharing it.</p>
+
+<h3>How I want to use AI in 2027</h3>
+
+<p>I've shipped 20 apps solo. Some of my favorites started like Ben's hub, built for one person I know.</p>
+
+<ul>
+<li><a href="https://sunrise.ciprari.ai/">Sunrise</a>, for a friend who wanted to see the sun's direction.</li>
+<li><a href="https://www.showitwithwords.com/">Show It With Words</a>, for my mom and her crafts business.</li>
+<li><a href="https://lylas.world/">Lyla's World</a>, for my daughter to show her arts and crafts. She can hang out with friends there too.</li>
+<li><a href="https://valhalla-k9.com/">Valhalla K9</a>, a website to help a business grow.</li>
+<li><a href="https://hiremariaelena.com/">Hire Mariaelena</a>, for my girlfriend, to help her reach new employers.</li>
+</ul>
+
+<p>Each one had an audience of one when I started. I have no idea who else has found them since. None of them has been as big as what Ben's brother built. In 2027, rest assured, I'm changing that.</p>
+
+<p>Here's what I'm taking into 2027.</p>
+
+<ul>
+<li>Build for one real person. Someone you can sit next to. Ben waited nearly a decade because nothing fit him.</li>
+<li>Let them test every version. Ben's answer decided what stayed. AI writes the code. The person it's for makes the call.</li>
+<li>Share it when you can. Your problem is probably someone else's problem too. You won't know who until it's out there.</li>
+<li>Keep people on the calls that matter. My rule for agents at work hasn't changed. {link:v1-87-0-the-agent-cannot-check-the-box|Drafts can run on their own}. Anything {link:v1-100-0-the-agent-needs-your-signature|reaching a customer} or {link:v1-96-0-the-agent-approves-the-merge|live data gets a human first}.</li>
+</ul>
+
+<p>The help you give this year might not show up for a while. Ben's brother posts often for that reason. He hopes each post reaches one person who passes it along.</p>
+
+<h3>Start the year by passing it on</h3>
+
+<p>People like Ben usually aren't on social media. These tools reach them through someone who knows someone. That someone could be you. Know a family using switch access? Send them <a href="https://switchedgames.org">switchedgames.org</a> or <a href="https://bennyshub.com">bennyshub.com</a>.</p>
+
+<blockquote>I'd love to see more of it go toward helping people like my brother.</blockquote>
+
+<p>That's Ben's brother, talking about AI. If you build with AI, pick one small thing for one real person. Let them test it, then share it. Happy New Year.</p>
+
+<p>Sources: <a href="https://www.reddit.com/r/MadeMeSmile/s/CY6f3cmNFV">"2 Years Later: Vibe Coding Access with My Brother, Ben" on r/MadeMeSmile</a>; <a href="https://switchedgames.org">switchedgames.org</a>; <a href="https://bennyshub.com">bennyshub.com</a>.</p>
+"""),
 ]
